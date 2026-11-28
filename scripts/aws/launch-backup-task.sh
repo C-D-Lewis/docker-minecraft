@@ -41,7 +41,7 @@ RES=$(aws ecs run-task \
   --overrides "{
     \"containerOverrides\": [{
       \"name\": \"$PROJECT_NAME-container\",
-      \"command\": [\"/bin/sh\", \"-c\", \"/server/scripts/upload-backup.sh $SERVER_NAME root true\"]
+      \"command\": [\"/bin/sh\", \"-c\", \"/server/scripts/util/upload-backup.sh $SERVER_NAME root true\"]
     }]
   }" \
 )

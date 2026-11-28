@@ -34,7 +34,7 @@ if [[ $ON_AWS == "true" ]]; then
 fi
 
 echo ">>> Creating backup for $SERVER_NAME"
-./scripts/create-zip.sh $USR
+./scripts/util/create-zip.sh $USR
 
 echo ">>> Uploading to $S3_BACKUP_DIR"
 mv "backup.zip" "$OUTPUT_FILE"

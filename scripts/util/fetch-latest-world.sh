@@ -28,6 +28,7 @@ if [ $ON_AWS != "true" ]; then
   rm -rf ./world_the_end
 fi
 
+# Use existing zip file to skip fetch
 if [ "$USE_EXISTING_ZIP" != "true" ]; then
   echo ">>> Downloading latest world backup from S3"
   $(which aws) s3 cp "$S3_BACKUP_DIR/$SERVER_NAME-latest.zip" .
@@ -40,11 +41,9 @@ unzip $SERVER_NAME-latest.zip -d ./temp
 
 echo ">>> Copying worlds"
 mkdir -p ./world || true
-mkdir -p ./world_nether || true
-mkdir -p ./world_the_end || true
-cp -r ./temp/world/* ./world/ || true
-cp -r ./temp/world_nether/* ./world_nether/ || true
-cp -r ./temp/world_the_end/* ./world_the_end/ || true
+cp -r ./temp/world ./ || true
+cp -r ./temp/world_nether ./ || true
+cp -r ./temp/world_the_end ./ || true
 
 echo ">>> Copying plugin data"
 if [ $ON_AWS == "true" ]; then

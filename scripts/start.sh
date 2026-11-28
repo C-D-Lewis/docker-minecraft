@@ -43,7 +43,7 @@ if [[ $ON_AWS == "true" ]]; then
   if [[ $first_launch == "true" ]]; then
     echo ">>> First launch - fetching latest world from S3"
     # Fetch latest world - need AWS CLI and script updated for right binary
-    ./scripts/fetch-latest-world.sh $SERVER_NAME
+    ./scripts/util/fetch-latest-world.sh $SERVER_NAME
   fi
 
   # Print contents of EFS dir for debugging

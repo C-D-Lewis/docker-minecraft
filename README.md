@@ -41,7 +41,7 @@ datapacks go in `datapacks` - if you want them running, copy them to
 
 > Once running, all files changed in the container except the mounted `/world*`
 > and `servers/$SERVER_NAME/plugins` directories will be lost when the container
-> exits. Use `./scripts/docker-exec.sh` to explore and copy needed files out.
+> exits. Use `./scripts/docker/exec.sh` to explore and copy needed files out.
 
 Choose a set of configuration files from `./servers` to use when building and
 running the server image.
@@ -49,20 +49,20 @@ running the server image.
 First, build or re-build the server image:
 
 ```shell
-./scripts/docker-build.sh $NAME
+./scripts/docker/build.sh $NAME
 ```
 
 Then, on each reboot run this built image to save time:
 
 ```shell
-./scripts/start-docker.sh $NAME
+./scripts/docker/start.sh $NAME
 ```
 
 Add to crontab to run on boot with `sudo crontab -e`, assuming a location of
 `/mnt/ssd/`. Make sure the desired server config is included, such as `test`:
 
 ```
-@reboot sleep 15 && cd /mnt/ssd/docker-minecraft && ./scripts/start-docker.sh test
+@reboot sleep 15 && cd /mnt/ssd/docker-minecraft && ./scripts/docker/start.sh test
 ```
 
 Logs will be stored in `docker-minecraft.log`.
@@ -84,14 +84,14 @@ docker stop $NAME
 Backup manually and copy somewhere safe:
 
 ```shell
-sudo ./scripts/local-backup.sh $SERVER_NAME $USER
+sudo ./scripts/util/local-backup.sh $SERVER_NAME $USER
 ```
 
 Add the `local-backup.sh` script to crontab to run once a day and copy a file
 for each day of the week (7 day rolling backups), for example at 3 AM:
 
 ```
-0 3 * * * cd /mnt/ssd/docker-minecraft && ./scripts/local-backup.sh test pi > /home/pi/local-backup.log 2>&1
+0 3 * * * cd /mnt/ssd/docker-minecraft && ./scripts/util/local-backup.sh test pi > /home/pi/local-backup.log 2>&1
 ```
 
 ### S3 Remote
@@ -101,7 +101,7 @@ for each day of the week (7 day rolling backups), for example at 3 AM:
 Upload a backup to an AWS S3 bucket that you have credentials to use:
 
 ```shell
-sudo ./scripts/upload-backup.sh $SERVER_NAME $USER
+sudo ./scripts/util/upload-backup.sh $SERVER_NAME $USER
 ```
 
 Add to crontab for weekly backups (4AM Monday) with your AWS credentials:
@@ -110,7 +110,7 @@ Add to crontab for weekly backups (4AM Monday) with your AWS credentials:
 AWS_ACCESS_KEY_ID=
 AWS_SECRET_ACCESS_KEY=
 
-0 4 * * 1 cd /mnt/ssd/docker-minecraft && ./scripts/upload-backup.sh test pi > /home/pi/upload-backup.log 2>&1
+0 4 * * 1 cd /mnt/ssd/docker-minecraft && ./scripts/util/upload-backup.sh test pi > /home/pi/upload-backup.log 2>&1
 ```
 
 ## AWS Deployment
