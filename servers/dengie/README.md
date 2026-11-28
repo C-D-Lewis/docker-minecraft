@@ -10,14 +10,13 @@ Dengie Minecraft server.
 
 Datapacks need to be copied to `world/datapacks`.
 
-* [Leash Villager](https://www.curseforge.com/minecraft/texture-packs/leash-villager)
 * From [Vanilla Tweaks](https://vanillatweaks.net/picker/datapacks/):
+  * Double Shulkers Shells
+  * Ender Chest Always Drops
+  * Fast Leaf Decay
+  * Glass Always Drops
+  * Timber
   * Creepers explode confetti
-  * Shulkers drop 2x shells
-  * Ender chest always drops
-  * Fast leaf decay
-  * Glass always drops
-  * Cut down entire trees
   * Bottle XP (right click enchant table to fill)
 
 ## Plugins
