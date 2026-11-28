@@ -60,4 +60,7 @@ RUN rm -rf ./plugins
 # For Forge/modded servers
 ADD libraries ./libraries
 
+# Add `.paper` to persist manual post-26.3 world storage migrations
+ADD .paper ./.paper
+
 CMD ["/server/scripts/start.sh"]
