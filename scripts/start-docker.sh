@@ -26,7 +26,5 @@ docker run --rm \
   -p $PORT:$PORT \
   $(if [[ -n "$DYNMAP_PORT" && ${#DYNMAP_PORT} -gt 0 ]]; then echo "-p $DYNMAP_PORT:$DYNMAP_PORT"; fi) \
   -v ./world:/server/world \
-  -v ./world_nether:/server/world_nether \
-  -v ./world_the_end:/server/world_the_end \
   -v ./servers/$SERVER_NAME/plugins:/server/plugins \
   -t $SERVER_NAME 2>&1 | tee docker-minecraft.log
